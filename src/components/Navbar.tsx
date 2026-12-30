@@ -34,7 +34,7 @@ function Navbar() {
 
           <div>
             <h1 className="text-xl font-extrabold tracking-wide text-blue-950">
-              CAMPUS CONNECT
+              CSE CONNECT
             </h1>
             <p className="text-xs font-medium text-slate-500">
               Smt. L.V. Government Polytechnic, Hassan

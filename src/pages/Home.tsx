@@ -65,7 +65,7 @@ export default function Home() {
               </h1>
 
               <p className="mb-8 max-w-xl text-base leading-8 text-gray-200 md:text-lg">
-                Welcome to CAMPUS CONNECT, the digital gateway of
+                Welcome to CS CONNECT, the digital gateway of
                 Smt. L.V. Government Polytechnic, Hassan.
                 Explore academic information, campus updates and
                 learning resources in one convenient place.
@@ -122,7 +122,7 @@ export default function Home() {
               One Campus. One Connected Experience.
             </h2>
             <p className="leading-8 text-gray-600">
-              CAMPUS CONNECT aims to bring students, faculty and
+              CS CONNECT aims to bring students, faculty and
               administrators together through a centralized digital
               platform for academic information and campus communication.
             </p>
