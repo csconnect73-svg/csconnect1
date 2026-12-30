@@ -116,6 +116,14 @@ function Navbar() {
             <Link to="/departments" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-blue-50">
               <BookOpen size={19} /> Departments
             </Link>
+            <Link
+          to="/resources"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-blue-50"
+>
+          <BookMarked size={19} />
+           Resources
+         </Link>
             <Link to="/resources" className="text-sm font-semibold text-slate-700 hover:text-blue-800">
              Resources
              </Link>

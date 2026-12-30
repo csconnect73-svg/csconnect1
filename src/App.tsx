@@ -1,5 +1,16 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-
+import AdminEvents from './pages/AdminEvents'
+import AdminResources from './pages/AdminResources' 
+import AdminAnnouncements from './pages/AdminAnnouncements' 
+import AttendanceManagement from './pages/AttendanceManagement'
+import Students from './pages/Students'
+import AdminDashboard from './dashboards.tsx/AdminDashboard'
+import Backlog from './pages/Backlog'
+import Notifications from './pages/Notifications'  
+import Announcements from './pages/Announcements' 
+import Attendance from './pages/Attendance'
+import StudentProfile from './pages/StudentProfile'
+import StudentDashboard from './dashboards.tsx/StudentDashboard'
 import Home from './pages/Home'
 import StudentLogin from './pages/studentLogin'
 import AdminLogin from './pages/AdminLogin'
@@ -10,12 +21,27 @@ import Departments from './pages/Departments'
 import Facilities from './pages/Facilities'
 import Events from './pages/Events'
 import Resources from './pages/Resources'
-
+import Mentor from './pages/Mentor'
+import Settings from './pages/Settings'
+import AdminAcademicRecords from './pages/AdminAcademicRecords'
+import AdminStaff from './pages/AdminStaff'
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
+      <Routes>  
+        <Route path="/admin-events" element={<AdminEvents />} />
+        <Route path="/admin-resources" element={<AdminResources />} />
+        <Route path="/admin-announcements" element={<AdminAnnouncements />} />
+        <Route path="/attendance-management" element={<AttendanceManagement />} />
+        <Route path="/students" element={<Students />} />
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route path="/backlog" element={<Backlog />} />
+        <Route path="/notifications" element={<Notifications />} />
+        <Route path="/announcements" element={<Announcements />} />
+        <Route path="/attendance" element={<Attendance />} />
+        <Route path="/student-profile" element={<StudentProfile />} />
+        <Route path="/student-dashboard" element={<StudentDashboard />} />
         <Route path="/" element={<Home />} />
         <Route path="/student-login" element={<StudentLogin />} />
         <Route path="/admin-login" element={<AdminLogin />} />
@@ -26,7 +52,10 @@ function App() {
         <Route path="/facilities" element={<Facilities />} />
         <Route path="/events" element={<Events />} />
         <Route path="/resources" element={<Resources />} />
-        
+        <Route path="/mentor" element={<Mentor />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="/admin-academic-records" element={<AdminAcademicRecords />} />
+        <Route path="/admin-staff" element={<AdminStaff />} />
       </Routes>
     </BrowserRouter>
   )
