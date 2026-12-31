@@ -1,7 +1,6 @@
 import {
   Library,
   BookOpen,
-  Search,
   Clock,
   BookMarked,
 } from 'lucide-react'

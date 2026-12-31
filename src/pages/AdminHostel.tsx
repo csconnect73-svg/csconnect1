@@ -4,7 +4,7 @@ import {
   BedDouble,
   Users,
   CheckCircle2,
-  Clock,
+  
 } from 'lucide-react';
 
 const hostelRooms = [

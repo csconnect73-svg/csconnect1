@@ -52,6 +52,24 @@ function StudentDashboard() {
       link: '/resources',
     },
     {
+      title: 'Results',
+      description: 'View your examination results and marks.',
+      icon: GraduationCap,
+      link: '/student-results',
+    },
+    {
+      title: 'Library',
+      description: 'Explore library books and resources.',
+      icon: BookOpen,
+      link: '/student-library',
+    },
+    {
+      title: 'Notifications',
+      description: 'View your latest student notifications.',
+      icon: Bell,
+      link: '/student-notifications',
+    },
+    {
   title: 'Settings',
   description: 'Manage your account preferences.',
   icon: Settings,

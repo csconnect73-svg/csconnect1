@@ -9,24 +9,26 @@ import {
   Settings,
   GraduationCap,
   Bell,
+  BookMarked,
+  Wallet,
+  Home,
+  Award,
+  Layers,
+  Clock,
+  Bus,
 } from 'lucide-react'
 
+import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
 function AdminDashboard() {
   const adminCards = [
     {
-      title: 'Student Management',
-      description: 'View and manage student records.',
-      icon: Users,
-      link: '#',
-    },
-    {
       title: 'Attendance Management',
       description: 'Manage student attendance records.',
       icon: ClipboardCheck,
-      link: '/admin-attendance',
+      link: '/attendance-management',
     },
     {
       title: 'Announcements',
@@ -50,38 +52,86 @@ function AdminDashboard() {
       title: 'Academic Records',
       description: 'Manage academic and backlog information.',
       icon: FileText,
-      link: 'admin-academic-records',
+      link: '/admin-academic-records',
     },
     {
       title: 'Department Management',
       description: 'Manage departments and academic details.',
       icon: GraduationCap,
-      link: '/departments',
+      link: '/admin-departments',
     },
     {
       title: 'Notifications',
       description: 'View important notifications.',
       icon: Bell,
-      link: '/notifications',
+      link: '/admin-notifications',
     },
     {
       title: 'Admin Settings',
       description: 'Manage administrative preferences.',
       icon: Settings,
-      link: '#',
+      link: '/settings',
     },
     {
-  title: 'Student Management',
-  description: 'View and manage student records.',
-  icon: Users,
-  link: '/students',
-},
-{
-  title: 'Staff Management',
-  description: 'Manage HODs and lecturers.',
-  icon: Users,
-  link: '/admin-staff',
-},
+      title: 'Student Management',
+      description: 'View and manage student records.',
+      icon: Users,
+      link: '/students',
+    },
+    {
+      title: 'Staff Management',
+      description: 'Manage HODs and lecturers.',
+      icon: Users,
+      link: '/admin-staff',
+    },
+    {
+      title: 'Examinations',
+      description: 'Manage examination schedules and details.',
+      icon: FileText,
+      link: '/admin-examinations',
+    },
+    {
+      title: 'Fees Management',
+      description: 'Manage student fees and payment records.',
+      icon: Wallet,
+      link: '/admin-fees',
+    },
+    {
+      title: 'Hostel Management',
+      description: 'Manage hostel facilities and student accommodation.',
+      icon: Home,
+      link: '/admin-hostel',
+    },
+    {
+      title: 'Library Management',
+      description: 'Manage library books and resources.',
+      icon: BookMarked,
+      link: '/admin-library',
+    },
+    {
+      title: 'Results Management',
+      description: 'Manage examination results and marks.',
+      icon: Award,
+      link: '/admin-results',
+    },
+    {
+      title: 'Semester Management',
+      description: 'Manage semesters and academic sessions.',
+      icon: Layers,
+      link: '/admin-semesters',
+    },
+    {
+      title: 'Timetable Management',
+      description: 'Manage class schedules and timetables.',
+      icon: Clock,
+      link: '/admin-timetable',
+    },
+    {
+      title: 'Transport Management',
+      description: 'Manage college transport facilities.',
+      icon: Bus,
+      link: '/admin-transport',
+    },
   ]
 
   return (
@@ -109,7 +159,6 @@ function AdminDashboard() {
       </section>
 
       <main className="mx-auto max-w-7xl px-6 py-12">
-
         <div className="mb-8 rounded-2xl border bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold text-blue-950">
             Administration Overview
@@ -118,17 +167,20 @@ function AdminDashboard() {
           <p className="mt-2 text-slate-500">
             Select a management section below to continue.
           </p>
+
+          <p className="mt-3 text-sm font-semibold text-blue-800">
+            Total Management Sections: {adminCards.length}
+          </p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
           {adminCards.map((card) => {
             const Icon = card.icon
 
             return (
-              <a
+              <Link
                 key={card.title}
-                href={card.link}
+                to={card.link}
                 className="group rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50">
@@ -146,10 +198,9 @@ function AdminDashboard() {
                 <span className="mt-5 inline-block text-sm font-semibold text-blue-800">
                   Open Section →
                 </span>
-              </a>
+              </Link>
             )
           })}
-
         </div>
 
         <div className="mt-10 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
@@ -158,7 +209,6 @@ function AdminDashboard() {
           student records and management operations will be implemented
           through the secure backend.
         </div>
-
       </main>
 
       <Footer />

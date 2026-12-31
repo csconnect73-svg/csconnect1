@@ -1,4 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import StudentResults from './pages/StudentResults'
+import StudentLibrary from './pages/StudentLibrary'
+import StudentNotifications from './pages/StudentNotifications'
 import AdminEvents from './pages/AdminEvents'
 import AdminResources from './pages/AdminResources' 
 import AdminAnnouncements from './pages/AdminAnnouncements' 
@@ -25,11 +28,24 @@ import Mentor from './pages/Mentor'
 import Settings from './pages/Settings'
 import AdminAcademicRecords from './pages/AdminAcademicRecords'
 import AdminStaff from './pages/AdminStaff'
+import AdminDepartments from './pages/AdminDepartments'
+import AdminNotifications from './pages/AdminNotifications'
+import AdminExaminations from './pages/AdminExaminations'
+import AdminFees from './pages/AdminFees'
+import AdminHostel from './pages/AdminHostel'
+import AdminLibrary from './pages/AdminLibrary'
+import AdminResults from './pages/AdminResults'
+import AdminSemesters from './pages/AdminSemesters'
+import AdminTimetable from './pages/AdminTimetable'
+import AdminTransport from './pages/AdminTransport'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>  
+        <Route path="/student-results" element={<StudentResults />} />
+        <Route path="/student-library" element={<StudentLibrary />} />
+        <Route path="/student-notifications" element={<StudentNotifications />} />
         <Route path="/admin-events" element={<AdminEvents />} />
         <Route path="/admin-resources" element={<AdminResources />} />
         <Route path="/admin-announcements" element={<AdminAnnouncements />} />
@@ -56,6 +72,16 @@ function App() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/admin-academic-records" element={<AdminAcademicRecords />} />
         <Route path="/admin-staff" element={<AdminStaff />} />
+        <Route path="/admin-departments" element={<AdminDepartments />} />
+        <Route path="/admin-notifications" element={<AdminNotifications />} />
+        <Route path="/admin-examinations" element={<AdminExaminations />} />
+        <Route path="/admin-fees" element={<AdminFees />} />
+        <Route path="/admin-hostel" element={<AdminHostel />} />
+        <Route path="/admin-library" element={<AdminLibrary />} />
+        <Route path="/admin-results" element={<AdminResults />} />
+        <Route path="/admin-semesters" element={<AdminSemesters />} />
+        <Route path="/admin-timetable" element={<AdminTimetable />} />
+        <Route path="/admin-transport" element={<AdminTransport />} />
       </Routes>
     </BrowserRouter>
   )
