@@ -94,7 +94,9 @@ function Navbar() {
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           className="rounded-lg p-2 text-blue-950 hover:bg-slate-100 lg:hidden"
-          aria-label="Toggle navigation menu"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           {menuOpen ? <X size={27} /> : <Menu size={27} />}
         </button>
@@ -102,7 +104,7 @@ function Navbar() {
 
       {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
+        <div id="mobile-navigation" className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-2">
 
             <Link to="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-blue-50">
@@ -117,24 +119,12 @@ function Navbar() {
               <BookOpen size={19} /> Departments
             </Link>
             <Link
-          to="/resources"
-          onClick={() => setMenuOpen(false)}
-          className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-blue-50"
->
-          <BookMarked size={19} />
-           Resources
-         </Link>
-            <Link to="/resources" className="text-sm font-semibold text-slate-700 hover:text-blue-800">
-             Resources
-             </Link>
-             <Link
-             to="/resources"
-            onClick={() => setMenuOpen(false)}
-           className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-blue-50"
->
-          <BookMarked size={19} />
-           Resources
-           </Link>
+              to="/resources"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-blue-50"
+            >
+              <BookMarked size={19} /> Resources
+            </Link>
 
             <Link to="/facilities" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-3 font-semibold text-slate-700 hover:bg-blue-50">
               <Building2 size={19} /> Facilities

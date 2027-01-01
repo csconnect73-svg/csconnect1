@@ -57,7 +57,7 @@ function Students() {
     <div className="min-h-screen bg-slate-50">
       <Navbar />
 
-      <section className="bg-gradient-to-r from-blue-950 to-blue-800 px-6 py-16 text-center text-white">
+      <section className="bg-linear-to-r from-blue-950 to-blue-800 px-6 py-16 text-center text-white">
         <Users size={48} className="mx-auto mb-4 text-yellow-400" />
 
         <h1 className="text-4xl font-bold">
@@ -118,7 +118,7 @@ function Students() {
         </div>
 
         <div className="overflow-x-auto rounded-2xl border bg-white shadow-sm">
-          <table className="w-full min-w-[650px] text-left">
+          <table className="w-full min-w-162.5 text-left">
 
             <thead className="bg-blue-950 text-white">
               <tr>

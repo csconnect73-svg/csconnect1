@@ -88,7 +88,7 @@ export default function AdminStaff() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[650px] text-left text-sm">
+              <table className="w-full min-w-162.5 text-left text-sm">
                 <thead className="bg-slate-100 text-slate-600">
                   <tr>
                     <th className="p-4">Name</th>

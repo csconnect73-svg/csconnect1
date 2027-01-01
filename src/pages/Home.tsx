@@ -8,6 +8,7 @@ import {
   ClipboardCheck,
   Bell,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -226,12 +227,12 @@ export default function Home() {
               CAMPUS CONNECT brings academic information and campus
               communication together in one place.
             </p>
-            <a
-              href="mailto:"
+            <Link
+              to="/contact"
               className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#e8bd61] px-6 py-3 font-bold text-[#142b4a] transition hover:bg-[#f4d68e]"
             >
               Contact Our College <ArrowRight size={18} />
-            </a>
+            </Link>
           </div>
         </section>
       </main>

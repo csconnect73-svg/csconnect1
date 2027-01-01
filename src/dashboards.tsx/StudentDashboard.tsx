@@ -9,6 +9,7 @@ import {
   Settings, 
   ArrowRight,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -148,9 +149,9 @@ function StudentDashboard() {
             const Icon = card.icon
 
             return (
-              <a
+              <Link
                 key={card.title}
-                href={card.link}
+                to={card.link}
                 className="group rounded-2xl border bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-100 text-blue-900">
@@ -168,7 +169,7 @@ function StudentDashboard() {
                 <span className="mt-5 inline-flex items-center gap-2 font-semibold text-blue-700">
                   Explore <ArrowRight size={17} />
                 </span>
-              </a>
+              </Link>
             )
           })}
         </div>

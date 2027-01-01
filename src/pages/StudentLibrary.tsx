@@ -44,7 +44,7 @@ function StudentLibrary() {
     <div className="min-h-screen bg-slate-50">
       <Navbar />
 
-      <section className="bg-gradient-to-r from-blue-950 to-blue-800 px-6 py-10 text-white">
+      <section className="bg-linear-to-r from-blue-950 to-blue-800 px-6 py-10 text-white">
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center gap-3">
             <Library size={38} className="text-yellow-400" />

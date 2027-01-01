@@ -1,88 +1,107 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import StudentResults from './pages/StudentResults'
-import StudentLibrary from './pages/StudentLibrary'
-import StudentNotifications from './pages/StudentNotifications'
-import AdminEvents from './pages/AdminEvents'
-import AdminResources from './pages/AdminResources' 
-import AdminAnnouncements from './pages/AdminAnnouncements' 
-import AttendanceManagement from './pages/AttendanceManagement'
-import Students from './pages/Students'
-import AdminDashboard from './dashboards.tsx/AdminDashboard'
-import Backlog from './pages/Backlog'
-import Notifications from './pages/Notifications'  
-import Announcements from './pages/Announcements' 
-import Attendance from './pages/Attendance'
-import StudentProfile from './pages/StudentProfile'
-import StudentDashboard from './dashboards.tsx/StudentDashboard'
-import Home from './pages/Home'
-import StudentLogin from './pages/studentLogin'
-import AdminLogin from './pages/AdminLogin'
-import StudentRegister from './pages/StudentRegister'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Departments from './pages/Departments'
-import Facilities from './pages/Facilities'
-import Events from './pages/Events'
-import Resources from './pages/Resources'
-import Mentor from './pages/Mentor'
-import Settings from './pages/Settings'
-import AdminAcademicRecords from './pages/AdminAcademicRecords'
-import AdminStaff from './pages/AdminStaff'
-import AdminDepartments from './pages/AdminDepartments'
-import AdminNotifications from './pages/AdminNotifications'
-import AdminExaminations from './pages/AdminExaminations'
-import AdminFees from './pages/AdminFees'
-import AdminHostel from './pages/AdminHostel'
-import AdminLibrary from './pages/AdminLibrary'
-import AdminResults from './pages/AdminResults'
-import AdminSemesters from './pages/AdminSemesters'
-import AdminTimetable from './pages/AdminTimetable'
-import AdminTransport from './pages/AdminTransport'
+import { ProtectedRoute } from './components/ProtectedRoute'
+
+const StudentResults = lazy(() => import('./pages/StudentResults'))
+const StudentLibrary = lazy(() => import('./pages/StudentLibrary'))
+const StudentNotifications = lazy(() => import('./pages/StudentNotifications'))
+const AdminEvents = lazy(() => import('./pages/AdminEvents'))
+const AdminResources = lazy(() => import('./pages/AdminResources'))
+const AdminAnnouncements = lazy(() => import('./pages/AdminAnnouncements'))
+const AttendanceManagement = lazy(() => import('./pages/AttendanceManagement'))
+const Students = lazy(() => import('./pages/Students'))
+const AdminDashboard = lazy(() => import('./dashboards.tsx/AdminDashboard'))
+const Backlog = lazy(() => import('./pages/Backlog'))
+const Notifications = lazy(() => import('./pages/Notifications'))
+const Announcements = lazy(() => import('./pages/Announcements'))
+const Attendance = lazy(() => import('./pages/Attendance'))
+const StudentProfile = lazy(() => import('./pages/StudentProfile'))
+const StudentDashboard = lazy(() => import('./dashboards.tsx/StudentDashboard'))
+const Home = lazy(() => import('./pages/Home'))
+const StudentLogin = lazy(() => import('./pages/studentLogin'))
+const AdminLogin = lazy(() => import('./pages/AdminLogin'))
+const StudentRegister = lazy(() => import('./pages/StudentRegister'))
+const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
+const Departments = lazy(() => import('./pages/Departments'))
+const Facilities = lazy(() => import('./pages/Facilities'))
+const Events = lazy(() => import('./pages/Events'))
+const Resources = lazy(() => import('./pages/Resources'))
+const Mentor = lazy(() => import('./pages/Mentor'))
+const Settings = lazy(() => import('./pages/Settings'))
+const AdminAcademicRecords = lazy(() => import('./pages/AdminAcademicRecords'))
+const AdminStaff = lazy(() => import('./pages/AdminStaff'))
+const AdminDepartments = lazy(() => import('./pages/AdminDepartments'))
+const AdminNotifications = lazy(() => import('./pages/AdminNotifications'))
+const AdminExaminations = lazy(() => import('./pages/AdminExaminations'))
+const AdminFees = lazy(() => import('./pages/AdminFees'))
+const AdminHostel = lazy(() => import('./pages/AdminHostel'))
+const AdminLibrary = lazy(() => import('./pages/AdminLibrary'))
+const AdminResults = lazy(() => import('./pages/AdminResults'))
+const AdminSemesters = lazy(() => import('./pages/AdminSemesters'))
+const AdminTimetable = lazy(() => import('./pages/AdminTimetable'))
+const AdminTransport = lazy(() => import('./pages/AdminTransport'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+function PageLoader() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <p className="font-semibold text-blue-950">Loading...</p>
+    </div>
+  )
+}
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>  
-        <Route path="/student-results" element={<StudentResults />} />
-        <Route path="/student-library" element={<StudentLibrary />} />
-        <Route path="/student-notifications" element={<StudentNotifications />} />
-        <Route path="/admin-events" element={<AdminEvents />} />
-        <Route path="/admin-resources" element={<AdminResources />} />
-        <Route path="/admin-announcements" element={<AdminAnnouncements />} />
-        <Route path="/attendance-management" element={<AttendanceManagement />} />
-        <Route path="/students" element={<Students />} />
-        <Route path="/admin-dashboard" element={<AdminDashboard />} />
-        <Route path="/backlog" element={<Backlog />} />
-        <Route path="/notifications" element={<Notifications />} />
-        <Route path="/announcements" element={<Announcements />} />
-        <Route path="/attendance" element={<Attendance />} />
-        <Route path="/student-profile" element={<StudentProfile />} />
-        <Route path="/student-dashboard" element={<StudentDashboard />} />
-        <Route path="/" element={<Home />} />
-        <Route path="/student-login" element={<StudentLogin />} />
-        <Route path="/admin-login" element={<AdminLogin />} />
-        <Route path="/student-register" element={<StudentRegister />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/departments" element={<Departments />} />
-        <Route path="/facilities" element={<Facilities />} />
-        <Route path="/events" element={<Events />} />
-        <Route path="/resources" element={<Resources />} />
-        <Route path="/mentor" element={<Mentor />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/admin-academic-records" element={<AdminAcademicRecords />} />
-        <Route path="/admin-staff" element={<AdminStaff />} />
-        <Route path="/admin-departments" element={<AdminDepartments />} />
-        <Route path="/admin-notifications" element={<AdminNotifications />} />
-        <Route path="/admin-examinations" element={<AdminExaminations />} />
-        <Route path="/admin-fees" element={<AdminFees />} />
-        <Route path="/admin-hostel" element={<AdminHostel />} />
-        <Route path="/admin-library" element={<AdminLibrary />} />
-        <Route path="/admin-results" element={<AdminResults />} />
-        <Route path="/admin-semesters" element={<AdminSemesters />} />
-        <Route path="/admin-timetable" element={<AdminTimetable />} />
-        <Route path="/admin-transport" element={<AdminTransport />} />
-      </Routes>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/departments" element={<Departments />} />
+          <Route path="/facilities" element={<Facilities />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/student-login" element={<StudentLogin />} />
+          <Route path="/admin-login" element={<AdminLogin />} />
+          <Route path="/student-register" element={<StudentRegister />} />
+
+          <Route path="/student-dashboard" element={<ProtectedRoute role="student"><StudentDashboard /></ProtectedRoute>} />
+          <Route path="/student-profile" element={<ProtectedRoute role="student"><StudentProfile /></ProtectedRoute>} />
+          <Route path="/student-results" element={<ProtectedRoute role="student"><StudentResults /></ProtectedRoute>} />
+          <Route path="/student-library" element={<ProtectedRoute role="student"><StudentLibrary /></ProtectedRoute>} />
+          <Route path="/student-notifications" element={<ProtectedRoute role="student"><StudentNotifications /></ProtectedRoute>} />
+          <Route path="/attendance" element={<ProtectedRoute role="student"><Attendance /></ProtectedRoute>} />
+          <Route path="/backlog" element={<ProtectedRoute role="student"><Backlog /></ProtectedRoute>} />
+          <Route path="/mentor" element={<ProtectedRoute role="student"><Mentor /></ProtectedRoute>} />
+          <Route path="/settings" element={<ProtectedRoute role="student"><Settings /></ProtectedRoute>} />
+
+          <Route path="/announcements" element={<Announcements />} />
+          <Route path="/notifications" element={<Notifications />} />
+
+          <Route path="/admin-dashboard" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+          <Route path="/admin-events" element={<ProtectedRoute role="admin"><AdminEvents /></ProtectedRoute>} />
+          <Route path="/admin-resources" element={<ProtectedRoute role="admin"><AdminResources /></ProtectedRoute>} />
+          <Route path="/admin-announcements" element={<ProtectedRoute role="admin"><AdminAnnouncements /></ProtectedRoute>} />
+          <Route path="/attendance-management" element={<ProtectedRoute role="admin"><AttendanceManagement /></ProtectedRoute>} />
+          <Route path="/students" element={<ProtectedRoute role="admin"><Students /></ProtectedRoute>} />
+          <Route path="/admin-academic-records" element={<ProtectedRoute role="admin"><AdminAcademicRecords /></ProtectedRoute>} />
+          <Route path="/admin-staff" element={<ProtectedRoute role="admin"><AdminStaff /></ProtectedRoute>} />
+          <Route path="/admin-departments" element={<ProtectedRoute role="admin"><AdminDepartments /></ProtectedRoute>} />
+          <Route path="/admin-notifications" element={<ProtectedRoute role="admin"><AdminNotifications /></ProtectedRoute>} />
+          <Route path="/admin-examinations" element={<ProtectedRoute role="admin"><AdminExaminations /></ProtectedRoute>} />
+          <Route path="/admin-fees" element={<ProtectedRoute role="admin"><AdminFees /></ProtectedRoute>} />
+          <Route path="/admin-hostel" element={<ProtectedRoute role="admin"><AdminHostel /></ProtectedRoute>} />
+          <Route path="/admin-library" element={<ProtectedRoute role="admin"><AdminLibrary /></ProtectedRoute>} />
+          <Route path="/admin-results" element={<ProtectedRoute role="admin"><AdminResults /></ProtectedRoute>} />
+          <Route path="/admin-semesters" element={<ProtectedRoute role="admin"><AdminSemesters /></ProtectedRoute>} />
+          <Route path="/admin-timetable" element={<ProtectedRoute role="admin"><AdminTimetable /></ProtectedRoute>} />
+          <Route path="/admin-transport" element={<ProtectedRoute role="admin"><AdminTransport /></ProtectedRoute>} />
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

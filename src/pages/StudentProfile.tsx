@@ -28,7 +28,7 @@ function StudentProfile() {
     <div className="min-h-screen bg-slate-50">
       <Navbar />
 
-      <section className="bg-gradient-to-r from-blue-950 to-blue-800 px-6 py-16 text-center text-white">
+      <section className="bg-linear-to-r from-blue-950 to-blue-800 px-6 py-16 text-center text-white">
         <User size={50} className="mx-auto mb-4 text-yellow-400" />
         <h1 className="text-4xl font-bold">Student Profile</h1>
         <p className="mt-4 text-blue-100">

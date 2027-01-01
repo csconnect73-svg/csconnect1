@@ -161,8 +161,9 @@ function StudentRegister() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
-                  name="Student Email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="Student Email Address"
                   required
                   className="rounded-lg border p-3 outline-none focus:border-blue-600 sm:col-span-2"
@@ -171,6 +172,7 @@ function StudentRegister() {
                 <input
                   name="password"
                   type="password"
+                  autoComplete="new-password"
                   placeholder="Create Password"
                   minLength={8}
                   required
@@ -180,6 +182,7 @@ function StudentRegister() {
                 <input
                   name="confirmPassword"
                   type="password"
+                  autoComplete="new-password"
                   placeholder="Confirm Password"
                   minLength={8}
                   required

@@ -1,13 +1,16 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { GraduationCap, Mail, Lock, ArrowLeft } from 'lucide-react'
+import { setDemoSession } from '../auth'
 
 export default function StudentLogin() {
   const [message, setMessage] = useState('')
+  const navigate = useNavigate()
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setMessage('Student authentication will be enabled in Phase 3.')
+    setDemoSession('student')
+    navigate('/student-dashboard')
   }
 
   return (
@@ -35,28 +38,34 @@ export default function StudentLogin() {
         <form onSubmit={handleSubmit} className="space-y-5">
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label htmlFor="student-email" className="mb-2 block text-sm font-semibold text-gray-700">
               Student Email
             </label>
             <div className="flex items-center rounded-lg border border-gray-200 px-3 focus-within:border-[#142b4a]">
               <Mail size={19} className="text-gray-400" />
               <input
+                id="student-email"
+                name="email"
                 type="email"
+                autoComplete="username"
                 required
-                placeholder="Enter your Student Email"
+                placeholder="Enter your student email"
                 className="w-full bg-transparent px-3 py-3 outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label htmlFor="student-password" className="mb-2 block text-sm font-semibold text-gray-700">
               Password
             </label>
             <div className="flex items-center rounded-lg border border-gray-200 px-3 focus-within:border-[#142b4a]">
               <Lock size={19} className="text-gray-400" />
               <input
+                id="student-password"
+                name="password"
                 type="password"
+                autoComplete="current-password"
                 required
                 placeholder="Enter your password"
                 className="w-full bg-transparent px-3 py-3 outline-none"
